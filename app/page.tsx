@@ -1,103 +1,78 @@
-import Image from "next/image";
+// app/page.tsx
+import Link from "next/link";
 
-export default function Home() {
+/**
+ * 미션 2: 리팩토링 챌린지 홈 페이지 (TailwindCSS)
+ * "Before" (레거시)와 "After" (RSC) 페이지로 안내합니다.
+ */
+export default function MissionHomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    // 'body'에 직접 스타일을 적용하는 대신, globals.css에서 기본 배경/글꼴을 설정하고
+    // 여기서는 컨테이너 래퍼를 사용합니다.
+    <div className="bg-gray-50 text-gray-800 min-h-screen">
+      <div className="max-w-4xl mx-auto py-10 px-6">
+        <header className="text-center mb-12 pb-5 border-b border-gray-200">
+          <h1 className="text-4xl font-bold mb-3 text-gray-900">
+            Deep FE & Performance (Next.js)
+          </h1>
+          <h2 className="text-2xl text-gray-600 font-medium">
+            Mission 2: Refactoring a Complex Client Component
+          </h2>
+          <p className="text-lg text-gray-700 mt-4 max-w-2xl mx-auto">
+            거대한 클라이언트 컴포넌트를 React Server Components (RSC)로
+            리팩토링하여
+            <br />
+            서버/클라이언트 경계를 최적화하고 성능을 극대화합니다.
+          </p>
+        </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <nav className="grid md:grid-cols-2 gap-6">
+          {/* 1. Before (레거시) */}
+          <Link
+            href="/dashboard/legacy-dashboard"
+            className="block p-6 bg-white border border-gray-200 rounded-lg shadow-sm transition-all
+                       hover:shadow-md hover:border-red-400"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <h3 className="text-2xl font-semibold mb-3">
+              Go to Legacy Dashboard ➡️
+            </h3>
+            <p className="text-base mb-4 min-h-[40px]">
+              <b>[Before]</b> <code>&quot;use client&quot;</code>, <code>useEffect</code>,{" "}
+              <code>useState</code>로 떡칠이 된 레거시 페이지입니다.
+            </p>
+            <ul className="list-disc list-inside text-sm text-gray-700 space-y-1">
+              <li>Client-side 워터폴</li>
+              <li>
+                무거운 <code>recharts</code> 라이브러리 번들 포함
+              </li>
+              <li>수동 로딩/에러 상태 관리</li>
+            </ul>
+          </Link>
+
+          {/* 2. After (RSC) */}
+          <Link
+            href="/dashboard/rsc-dashboard"
+            className="block p-6 bg-white border border-gray-200 rounded-lg shadow-sm transition-all
+                       hover:shadow-md hover:border-green-500"
           >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+            <h3 className="text-2xl font-semibold mb-3">
+              Go to RSC Dashboard 🚀
+            </h3>
+            <p className="text-base mb-4 min-h-[40px]">
+              <b>[After]</b> RSC로 리팩토링하여 최적화할 타겟 페이지입니다.
+            </p>
+            <ul className="list-disc list-inside text-sm text-gray-700 space-y-1">
+              <li>Server-side 데이터 페칭</li>
+              <li>
+                <code>&lt;Suspense&gt;</code> 및 <code>error.tsx</code> 활용
+              </li>
+              <li>
+                인터랙티브 차트(<code>recharts</code>)만 Client로 분리
+              </li>
+            </ul>
+          </Link>
+        </nav>
+      </div>
     </div>
   );
 }

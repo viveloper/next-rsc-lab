@@ -13,91 +13,18 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-
-// --- Mock API 함수들 ---
-// (API 로직은 이전과 동일)
-
-// 1. 사용자 프로필 (500ms 소요)
-const fetchUserProfile = async () => {
-  await new Promise((resolve) => setTimeout(resolve, 500));
-  console.log("API Fetched: User Profile");
-  return {
-    id: "user-001",
-    name: "Legacy User",
-    email: "user@example.com",
-  };
-};
-
-// 2. 매출 데이터 (1000ms 소요, userId 필요)
-const fetchSalesData = async (userId: string, dateRange: string) => {
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-  console.log(`API Fetched: Sales Data for user ${userId} (${dateRange})`);
-
-  let salesAmount = 0;
-  if (dateRange === "7d") salesAmount = 7000;
-  else if (dateRange === "30d") salesAmount = 35000;
-  else if (dateRange === "90d") salesAmount = 110000;
-
-  const chartData = [
-    { name: "Day 1", sales: Math.random() * 1000 + 200 },
-    { name: "Day 2", sales: Math.random() * 1000 + 300 },
-    { name: "Day 3", sales: Math.random() * 1000 + 500 },
-    { name: "Day 4", sales: Math.random() * 1000 + 400 },
-    { name: "Day 5", sales: Math.random() * 1000 + 600 },
-    { name: "Day 6", sales: Math.random() * 1000 + 800 },
-    { name: "Day 7", sales: salesAmount / 10 },
-  ];
-
-  return {
-    period: dateRange,
-    salesAmount: salesAmount,
-    chartData: chartData,
-  };
-};
-
-// 3. 최근 활동 로그 (1500ms 소요, 50% 확률로 에러 발생)
-const fetchActivityLogs = async () => {
-  await new Promise((resolve) => setTimeout(resolve, 1500));
-
-  if (Math.random() > 0.5) {
-    console.error("API Error: Failed to fetch activity logs!");
-    throw new Error("Failed to fetch activity logs due to a server hiccup.");
-  }
-
-  console.log("API Fetched: Activity Logs");
-  return [
-    {
-      id: "log-1",
-      timestamp: "2025-10-24T10:10:00Z",
-      message: "New sale: $150",
-    },
-    { id: "log-2", timestamp: "2025-10-24T09:30:00Z", message: "User login" },
-    {
-      id: "log-3",
-      timestamp: "2025-10-23T18:00:00Z",
-      message: "Product updated",
-    },
-  ];
-};
-
-// --- 타입 정의 (동일) ---
-interface UserProfile {
-  id: string;
-  name: string;
-  email: string;
-}
-
-interface SalesData {
-  period: string;
-  salesAmount: number;
-  chartData: { name: string; sales: number }[];
-}
-
-interface ActivityLog {
-  id: string;
-  timestamp: string;
-  message: string;
-}
+import {
+  ActivityLogType,
+  SalesDataType,
+  UserProfileType,
+} from "@/app/dashboard/types";
+import {
+  fetchActivityLogs,
+  fetchSalesData,
+  fetchUserProfile,
+} from "@/app/dashboard/api";
+import { Skeleton } from "@/app/dashboard/components/skeleton";
+import { ErrorMessage } from "@/app/dashboard/components/error-message";
 
 /**
  * 미션 2: "최종 레거시" 대시보드 (TailwindCSS 버전)
@@ -105,9 +32,9 @@ interface ActivityLog {
  */
 export default function LegacyDashboardPage() {
   // 1. "useState 떡칠" (데이터 상태)
-  const [user, setUser] = useState<UserProfile | null>(null);
-  const [sales, setSales] = useState<SalesData | null>(null);
-  const [logs, setLogs] = useState<ActivityLog[]>([]);
+  const [user, setUser] = useState<UserProfileType | null>(null);
+  const [sales, setSales] = useState<SalesDataType | null>(null);
+  const [logs, setLogs] = useState<ActivityLogType[]>([]);
 
   // 2. "useState 떡칠" (로딩 상태)
   const [isLoadingUser, setIsLoadingUser] = useState(true);
@@ -158,25 +85,6 @@ export default function LegacyDashboardPage() {
         .finally(() => setIsLoadingSales(false));
     }
   }, [user, dateRange]);
-
-  // --- 헬퍼 컴포넌트 (TailwindCSS 적용) ---
-  const Skeleton = () => (
-    <div
-      className="flex items-center justify-center h-64 p-4
-                 bg-gray-100 rounded-lg text-gray-500 animate-pulse"
-    >
-      <p>Loading...</p>
-    </div>
-  );
-
-  const ErrorMessage = ({ message }: { message: string }) => (
-    <div
-      className="flex items-center justify-center h-64 p-4
-                 bg-red-50 border border-red-200 rounded-lg text-red-700"
-    >
-      <p>Error: {message}</p>
-    </div>
-  );
 
   // --- TailwindCSS가 적용된 렌더링 ---
   return (
@@ -287,8 +195,6 @@ export default function LegacyDashboardPage() {
           </div>
         )}
       </section>
-
-      {/* <style jsx global> ... </style> 블록이 제거되었습니다. */}
     </div>
   );
 }

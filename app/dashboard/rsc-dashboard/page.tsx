@@ -4,7 +4,7 @@ import { fetchActivityLogs, fetchUserProfile } from "@/app/dashboard/api";
 import { UserProfile } from "@/app/dashboard/components/user-profile";
 import { ActiveLogs } from "@/app/dashboard/components/active-logs";
 import { DateRangeSelect } from "@/app/dashboard/components/date-range-select";
-import { SalesChartLoader } from "@/app/dashboard/components/sales-chart-loader";
+import { SalesChart } from "@/app/dashboard/components/sales-chart";
 import { Skeleton } from "@/app/dashboard/components/skeleton";
 import { DEFAULT_DATE_RANGE } from "@/app/dashboard/constants";
 
@@ -48,7 +48,7 @@ export default async function RSCDashboardPage({
           <DateRangeSelect />
         </div>
         <Suspense fallback={<Skeleton />}>
-          <SalesChartLoader userPromise={userPromise} dateRange={dateRange} />
+          <SalesChart userPromise={userPromise} dateRange={dateRange} />
         </Suspense>
       </section>
 
